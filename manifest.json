@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "DummyJSON AutoFill",
+  "version": "2.0",
+  "description": "Fetches user data from dummyjson.com and auto-fills your registration form including avatar upload.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://dummyjson.com/*",
+    "https://ui-avatars.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16":  "icons/emoji.png",
+      "48":  "icons/emoji.png",
+      "128": "icons/emoji.png"
+    }
+  },
+  "icons": {
+    "16":  "icons/emoji.png",
+    "48":  "icons/emoji.png",
+    "128": "icons/emoji.png"
+  }
+}

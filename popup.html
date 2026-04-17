@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DummyJSON AutoFill</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="popup.css"/>
+</head>
+<body>
+<div class="popup">
+
+  <!-- Header -->
+  <header class="hdr">
+    <div class="hdr-brand">
+      <div class="brand-sq">D</div>
+      <div>
+        <p class="brand-name">DummyFill</p>
+        <p class="brand-api">dummyjson.com/users</p>
+      </div>
+    </div>
+    <span class="badge-v">v2.0</span>
+  </header>
+
+  <!-- Selector -->
+  <div class="selector-card">
+    <p class="card-label">Select User ID</p>
+    <div class="selector-row">
+      <div class="id-stepper">
+        <button class="step-btn" id="decBtn">−</button>
+        <span class="id-val" id="userId">1</span>
+        <button class="step-btn" id="incBtn">+</button>
+      </div>
+      <button class="btn-fetch" id="fetchBtn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.1"/></svg>
+        Fetch
+      </button>
+    </div>
+    <p class="endpoint-url" id="endpointUrl">https://dummyjson.com/users/1</p>
+  </div>
+
+  <!-- Status -->
+  <div class="status-row" id="statusRow">
+    <span class="s-idle">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Pick a user ID and click Fetch
+    </span>
+  </div>
+
+  <!-- User Card -->
+  <div class="user-card hidden" id="userCard">
+    <img class="u-avatar" id="uAvatar" src="" alt=""/>
+    <div class="u-info">
+      <p class="u-name" id="uName">—</p>
+      <p class="u-email" id="uEmail">—</p>
+      <p class="u-meta" id="uMeta">—</p>
+    </div>
+  </div>
+
+  <!-- Field Summary Tabs -->
+  <div class="tabs hidden" id="tabs">
+    <button class="tab active" data-tab="identity">Identity</button>
+    <button class="tab" data-tab="physical">Physical</button>
+    <button class="tab" data-tab="address">Address</button>
+    <button class="tab" data-tab="company">Company</button>
+    <button class="tab" data-tab="finance">Finance</button>
+    <button class="tab" data-tab="extra">Extra</button>
+  </div>
+
+  <!-- Preview Panels -->
+  <div class="preview-wrap hidden" id="previewWrap">
+    <div class="preview active" id="tab-identity"></div>
+    <div class="preview" id="tab-physical"></div>
+    <div class="preview" id="tab-address"></div>
+    <div class="preview" id="tab-company"></div>
+    <div class="preview" id="tab-finance"></div>
+    <div class="preview" id="tab-extra"></div>
+  </div>
+
+  <!-- Fill Button -->
+  <button class="btn-fill hidden" id="fillBtn">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+    Auto-Fill Form on Active Tab
+  </button>
+
+  <!-- Fill Result -->
+  <div class="fill-result hidden" id="fillResult"></div>
+
+</div>
+<script src="popup.js"></script>
+</body>
+</html>
